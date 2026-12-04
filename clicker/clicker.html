@@ -16,17 +16,32 @@
         </nav>
         </header>
         <main class="mt-4">
-            <h1>RK Č̌licker</h1>
+            <h1 style="color: black;">RK Č̌licker</h1>
             <p id="clicks" class="mt-4">0</p>
             <button id="clickerButton" class="btn btn-primary">Zisk měny</button>
+            <button id="multiplierButton" class="btn btn-primary">Zvýšit zisk za kliknutí</button>
             <button id="reset" class="btn btn-primary">Reset</button>
             <script>
                 let mena = 0;
-
+                let multiplier = 1;
+                let multiplierCost = 100;
                 //clicker
                 clickerButton.addEventListener("click", () => {
-                    mena += 1;
+                    mena += multiplier;
                     document.getElementById("clicks").textContent = mena;
+                });
+
+                //multiplier
+                multiplierButton.addEventListener("click", () => {
+                    if (mena >= multiplierCost) {
+                        mena -= multiplierCost;
+                        multiplier += 1;
+                        multiplierCost *= 2;
+                        document.getElementById("clicks").textContent = mena;
+                        clickerButton.textContent = `Zisk měny (x${multiplier})`;
+                    } else {
+                        alert("Nemáte dostatek měny na zvýšení zisku!");
+                    }
                 });
 
                 //reset progress
